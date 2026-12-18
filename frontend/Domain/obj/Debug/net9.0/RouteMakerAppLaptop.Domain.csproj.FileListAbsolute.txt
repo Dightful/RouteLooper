@@ -1,0 +1,11 @@
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\bin\Debug\net9.0\RouteMakerAppLaptop.Domain.deps.json
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\bin\Debug\net9.0\RouteMakerAppLaptop.Domain.dll
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\bin\Debug\net9.0\RouteMakerAppLaptop.Domain.pdb
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\RouteMakerAppLaptop.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\RouteMakerAppLaptop.Domain.AssemblyInfoInputs.cache
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\RouteMakerAppLaptop.Domain.AssemblyInfo.cs
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\RouteMakerAppLaptop.Domain.csproj.CoreCompileInputs.cache
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\RouteMakerAppLaptop.Domain.dll
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\refint\RouteMakerAppLaptop.Domain.dll
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\RouteMakerAppLaptop.Domain.pdb
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Domain\obj\Debug\net9.0\ref\RouteMakerAppLaptop.Domain.dll

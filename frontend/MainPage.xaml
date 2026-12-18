@@ -1,0 +1,510 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             x:Class="RouteMakerAppLaptop.MainPage"
+             BackgroundColor="Transparent">
+
+    <Grid>
+
+        <!-- ✅ Fullscreen Map -->
+        <maps:Map x:Name="Map"
+                  MapClicked="OnMapClicked"
+                  VerticalOptions="Fill"
+                  HorizontalOptions="Fill" />
+
+
+        <!-- ✅ Transport Buttons + Route Info (Fixed Layout, No Shifting) -->
+        <!-- ✅ Transport Buttons + Route Info (Flush Left, No Shifting) -->
+        <Grid HorizontalOptions="Start"
+      VerticalOptions="End"
+      Margin="0,0,0,202"
+      ZIndex="30">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ✅ Route Info Box -->
+            <Frame x:Name="RouteInfoFrame"
+           Grid.Row="0"
+           BackgroundColor="#2A2A2A"
+           CornerRadius="10"
+           Padding="8"
+           HasShadow="True"
+           Opacity="0.95"
+           IsVisible="False"
+           WidthRequest="145"
+           HorizontalOptions="Start"
+           Margin="15,0,0,8"
+           InputTransparent="True">
+
+                <VerticalStackLayout Spacing="2">
+                    <Label x:Name="DistanceLabel"
+                   FontSize="12"
+                   TextColor="White" />
+                    <Label x:Name="DurationLabel"
+                   FontSize="12"
+                   TextColor="White" />
+                    <Label x:Name="ElevationGainLabel"
+                   FontSize="12"
+                   TextColor="White" />
+                    <Label x:Name="ElevationLossLabel"
+                   FontSize="12"
+                   TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ✅ Transport Buttons (Flush to Screen Edge) -->
+            <StackLayout Grid.Row="1"
+                 Orientation="Vertical"
+                 Spacing="12"
+                 Margin="15,0,0,0"
+                 HorizontalOptions="Start">
+
+                <!-- Back -->
+                <Frame BackgroundColor="Transparent"
+               CornerRadius="40"
+               WidthRequest="55"
+               HeightRequest="60"
+               Padding="10"
+               HasShadow="False"
+               BorderColor="Transparent">
+                    <ImageButton x:Name="BackButton"
+                         Source="backbutton.png"
+                         BackgroundColor="Transparent"
+                         Clicked="OnBackButtonClicked" />
+                </Frame>
+
+                <!-- Run -->
+                <Frame BackgroundColor="#808080"
+               CornerRadius="40"
+               WidthRequest="55"
+               HeightRequest="55"
+               Padding="10"
+               HasShadow="True">
+                    <ImageButton x:Name="RunButton"
+                         Source="run.png"
+                         BackgroundColor="Transparent"
+                         Clicked="OnTransportModeClicked" />
+                </Frame>
+
+                <!-- Cycle -->
+                <Frame BackgroundColor="#808080"
+               CornerRadius="40"
+               WidthRequest="55"
+               HeightRequest="55"
+               Padding="10"
+               HasShadow="True">
+                    <ImageButton x:Name="CycleButton"
+                         Source="cycling.png"
+                         BackgroundColor="Transparent"
+                         Clicked="OnTransportModeClicked" />
+                </Frame>
+
+                <!-- Drive -->
+                <Frame BackgroundColor="#808080"
+               CornerRadius="40"
+               WidthRequest="55"
+               HeightRequest="55"
+               Padding="10"
+               HasShadow="True">
+                    <ImageButton x:Name="DriveButton"
+                         Scale="1.36"
+                         Source="car.png"
+                         BackgroundColor="Transparent"
+                         Clicked="OnTransportModeClicked" />
+                </Frame>
+
+            </StackLayout>
+
+        </Grid>
+
+
+
+
+        <!-- ✅ Floating Search Bar + Suggestions -->
+        <StackLayout Padding="5"
+                     VerticalOptions="Start"
+                     HorizontalOptions="Fill"
+                     Spacing="5"
+                     ZIndex="25"
+                     Margin="0,43,0,0">
+
+            <!-- Search Bar -->
+            <Frame BackgroundColor="#2A2A2A"
+               CornerRadius="14"
+               Padding="8"
+               HasShadow="True"
+               Opacity="0.97">
+
+                <Grid ColumnDefinitions="*,Auto"
+          VerticalOptions="Center">
+
+                    <!-- Search Entry -->
+                    <Entry x:Name="SearchEntry"
+               Grid.Column="0"
+               Placeholder="Search location..."
+               PlaceholderColor="#AAAAAA"
+               TextColor="White"
+               BackgroundColor="Transparent"
+               TextChanged="OnSearchTextChanged"
+               Unfocused="OnSearchEntryUnfocused"/>
+
+                    <!-- Clear (X) Button -->
+                    <Button x:Name="ClearSearchButton"
+                    Grid.Column="1"
+                    Text="✕"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    BackgroundColor="Transparent"
+                    WidthRequest="32"
+                    HeightRequest="32"
+                    Padding="0"
+                    IsVisible="False"
+                    Clicked="OnClearSearchClicked"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"/>
+                </Grid>
+            </Frame>
+
+            <!-- Floating Suggestions -->
+            <Frame x:Name="SuggestionsFrame"
+                   IsVisible="False"
+                   BackgroundColor="#2A2A2A"
+                   CornerRadius="14"
+                   Padding="0"
+                   HasShadow="True"
+                   Opacity="0.98"
+                   ZIndex="30">
+                <ListView x:Name="SuggestionsList"
+                          SelectionMode="Single"
+                          ItemSelected="OnSuggestionSelected"
+                          HeightRequest="180"
+                          BackgroundColor="Transparent"
+                          SeparatorVisibility="Default">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextCell Text="{Binding .}" TextColor="White" />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Frame>
+
+        </StackLayout>
+
+
+        <!-- ✅ GPX Download Button (Above Loop Toggle) -->
+        <StackLayout Orientation="Vertical"
+             HorizontalOptions="End"
+             VerticalOptions="End"
+             Margin="0,0,6,188"
+             ZIndex="30"
+             Spacing="4"
+                     TranslationY="-15">
+
+            <Frame x:Name="GpxDownloadFrame"
+                   BackgroundColor="#808080"
+                   CornerRadius="10"
+                   Padding="8"
+                   HasShadow="True"
+                   WidthRequest="55"
+                   HeightRequest="55"
+                   HorizontalOptions="Center">
+                <ImageButton x:Name="GpxDownloadButton"
+                             Source="download.png"
+                             BackgroundColor="Transparent"
+                             IsEnabled="False"
+                             Clicked="OnGpxDownloadClicked"
+                             Scale="1.3" />
+            </Frame>
+
+            <Label Text="GPX Download"
+                   FontSize="9"
+                   FontAttributes="Bold"
+                   TextColor="#191970"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+        </StackLayout>
+
+
+        <!-- ✅ Loop Toggle (Above Google Maps + button) -->
+        <StackLayout Orientation="Vertical"
+             Spacing="4"
+             HorizontalOptions="End"
+             VerticalOptions="End"
+             Margin="0,0,10,130"
+             ZIndex="30">
+
+            <Label Text="LOOP"
+               FontSize="13"
+               FontAttributes="Bold"
+               TextColor="#191970"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"
+               TextDecorations="Underline"/>
+
+            <Switch x:Name="LoopSwitch"
+            IsToggled="True"
+            Toggled="OnLoopSwitchToggled"
+            HorizontalOptions="Center"
+            OnColor="#31aa51"
+            ThumbColor="#191970"
+            Scale="1.4"/>
+        </StackLayout>
+
+
+        <!-- ✅ Square OPTIONS Button Above Remove -->
+        <Frame BackgroundColor="#51aca9"
+       CornerRadius="10"
+       Padding="10"
+       HasShadow="True"
+       WidthRequest="60"
+       HeightRequest="60"
+       VerticalOptions="End"
+       HorizontalOptions="Start"
+       Margin="15,0,0,130"
+       ZIndex="40">
+            <ImageButton Source="distance.png"
+                 BackgroundColor="Transparent"
+                 Clicked="OnOptionsClicked"
+                         Scale="1.5"/>
+        </Frame>
+
+
+
+        <!-- ✅ Bottom Action Buttons (Shifted Left to Avoid Map Zoom Controls) -->
+        <StackLayout x:Name="BottomButtonsRow"
+             Orientation="Horizontal"
+             HorizontalOptions="Start"
+             VerticalOptions="End"
+             Padding="10"
+             Spacing="6"
+             Margin="2,0,0,46"
+             ZIndex="40">
+
+            <Button x:Name="GenerateButton"
+            Text="Generate"
+            BackgroundColor="#f6a008"
+            Clicked="OnGenerateClicked"
+            TextColor="White"
+            CornerRadius="8"
+            WidthRequest="90"
+            FontAttributes="Bold"
+            FontSize="11"
+            />
+
+            <Button Text="Open in Maps ⬀"
+            Clicked="OnOpenInMapsClicked"
+            BackgroundColor="#31aa51"
+            TextColor="White"
+            CornerRadius="8"
+            WidthRequest="110"
+            FontSize="10"
+            FontAttributes="Bold"
+            IsEnabled="False"
+            x:Name="OpenInMapsButton"/>
+
+            <Button Text="Clear Route"
+            Clicked="OnResetLocationsClicked"
+            BackgroundColor="#DC2626"
+            TextColor="White"
+            CornerRadius="8"
+            WidthRequest="82"
+            FontAttributes="Bold" />
+
+        </StackLayout>
+
+
+
+        <!-- ✅ Darkened Overlay -->
+        <BoxView x:Name="Overlay"
+                 BackgroundColor="#80000000"
+                 Opacity="0"
+                 IsVisible="False"
+                 ZIndex="50" />
+
+
+        <!-- ✅ Options Flyout Panel -->
+        <Frame x:Name="SlidePanel"
+       WidthRequest="280"
+       BackgroundColor="#2A2A2A"
+       CornerRadius="18"
+       Padding="18"
+       HasShadow="True"
+       IsVisible="False"
+       Opacity="0"
+       Scale="0.9"
+       VerticalOptions="Center"
+       HorizontalOptions="Center"
+       ZIndex="60">
+
+            <VerticalStackLayout Spacing="14">
+
+                <!-- Title -->
+                <Label Text="Route Distance"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="White" />
+
+                <!-- Helper text -->
+                <Label Text="Choose how long you want your route to be"
+               FontSize="12"
+               TextColor="#BBBBBB"
+               HorizontalTextAlignment="Center" />
+
+                <!-- Motorway Toggle -->
+                <Frame BackgroundColor="#1F1F1F"
+               CornerRadius="10"
+               Padding="12"
+               HasShadow="False">
+
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Allow Motorways"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                            <Label Text="Only available in Drive mode"
+                           FontSize="11"
+                           TextColor="#AAAAAA" />
+                        </VerticalStackLayout>
+
+                        <CheckBox x:Name="MotorwayCheckBox"
+                          Grid.Column="1"
+                          IsChecked="False"
+                          IsEnabled="False"
+                          Color="#31aa51"
+                          CheckedChanged="OnMotorwayCheckBoxChanged"
+                          VerticalOptions="Center"
+                          HorizontalOptions="End" />
+
+                    </Grid>
+                </Frame>
+
+                <!-- Distance Entry -->
+                <Frame BackgroundColor="#1F1F1F"
+               CornerRadius="10"
+               Padding="12"
+               HasShadow="False">
+
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+
+                        <!-- Distance Value -->
+                        <Entry x:Name="TargetDistanceEntry"
+                       Placeholder="2.0"
+                       PlaceholderColor="#777"
+                       TextColor="White"
+                       Keyboard="Numeric"
+                       FontSize="16"
+                       BackgroundColor="Transparent"
+                       HorizontalOptions="Fill" />
+
+                        <!-- Units Picker -->
+                        <Picker x:Name="DistanceUnitPicker"
+                        WidthRequest="110"
+                        FontSize="14"
+                        TextColor="White"
+                        TitleColor="#AAAAAA"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="End">
+                            <Picker.Items>
+                                <x:String>Kilometers</x:String>
+                                <x:String>Miles</x:String>
+                                <x:String>Meters</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                    </Grid>
+                </Frame>
+
+                <!-- Units hint -->
+                <Label Text="You can change units at any time"
+               FontSize="11"
+               TextColor="#AAAAAA"
+               HorizontalTextAlignment="Center" />
+
+                <!-- Minimum distance note -->
+                <Label Text="If the distance is too short, the minimum viable route will be used."
+               FontSize="11"
+               TextColor="#888888"
+               HorizontalTextAlignment="Center" />
+
+                <!-- Save -->
+                <Button Text="Save"
+                Clicked="OnSaveOptionsClicked"
+                BackgroundColor="#31aa51"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="46"
+                FontAttributes="Bold"
+                Margin="0,6,0,0"/>
+
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- API Wake Spinner + Message -->
+        <StackLayout x:Name="ApiLoadingContainer"
+             IsVisible="False"
+             VerticalOptions="Center"
+             HorizontalOptions="Center"
+             Spacing="14"
+             ZIndex="100">
+
+            <!-- Spinner -->
+            <ActivityIndicator x:Name="LoadingSpinner"
+                       IsRunning="False"
+                       Color="#191970"
+                       WidthRequest="70"
+                       HeightRequest="70"/>
+
+            <!-- Message -->
+            <Frame BackgroundColor="#FFFFFFE6"
+       CornerRadius="10"
+       Padding="10"
+       HasShadow="False"
+       MaximumWidthRequest="280">
+
+                <Label Text="Sorry — we are students and can't afford to keep the API running 24/7, please bear for 1 minuite."
+           TextColor="#191970"
+           FontSize="14"
+           FontAttributes="Bold"
+           HorizontalTextAlignment="Center"
+           MaximumWidthRequest="260"/>
+
+            </Frame>
+
+        </StackLayout>
+
+        <!-- API Processing Message -->
+        <StackLayout x:Name="ApiProcessingContainer"
+     IsVisible="False"
+     VerticalOptions="Center"
+     HorizontalOptions="Center"
+     Spacing="14"
+     ZIndex="100">
+
+            <Frame BackgroundColor="#FFFFFFE6"
+           CornerRadius="10"
+           Padding="10"
+           HasShadow="False"
+           MaximumWidthRequest="280">
+
+                <Label Text="API is running, route being processed."
+               TextColor="#191970"
+               FontSize="14"
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Center"
+               MaximumWidthRequest="260"/>
+
+            </Frame>
+
+        </StackLayout>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,15 @@
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\bin\Debug\net9.0\RouteMakerAppLaptop.Application.deps.json
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\bin\Debug\net9.0\RouteMakerAppLaptop.Application.dll
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\bin\Debug\net9.0\RouteMakerAppLaptop.Application.pdb
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\bin\Debug\net9.0\RouteMakerAppLaptop.Domain.dll
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\bin\Debug\net9.0\RouteMakerAppLaptop.Domain.pdb
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMakerAppLaptop.Application.csproj.AssemblyReference.cache
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMakerAppLaptop.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMakerAppLaptop.Application.AssemblyInfoInputs.cache
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMakerAppLaptop.Application.AssemblyInfo.cs
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMakerAppLaptop.Application.csproj.CoreCompileInputs.cache
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMak.63E94181.Up2Date
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMakerAppLaptop.Application.dll
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\refint\RouteMakerAppLaptop.Application.dll
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\RouteMakerAppLaptop.Application.pdb
+C:\Users\dight\Documents\coding\RouteMakerAppForGithub\RouteMakerAppLaptop\Application\obj\Debug\net9.0\ref\RouteMakerAppLaptop.Application.dll
