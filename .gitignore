@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.csproj.user
+**/buildlog*.txt
+.env
+.env.*
+backend/graphhopperdata/osm/
+backend/graphhopperdata/graph-cache/
+backend/fastapi-app/gpx/
