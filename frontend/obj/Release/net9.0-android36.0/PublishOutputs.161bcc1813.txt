@@ -1,4 +1,0 @@
-C:\Users\dight\Documents\coding\RouteMakerApp\RouteMakerAppLaptop\bin\Release\net9.0-android36.0\publish\com.routelooper.app-Signed.aab
-C:\Users\dight\Documents\coding\RouteMakerApp\RouteMakerAppLaptop\bin\Release\net9.0-android36.0\publish\com.routelooper.app.aab
-C:\Users\dight\Documents\coding\RouteMakerApp\RouteMakerAppLaptop\bin\Release\net9.0-android36.0\publish\com.routelooper.app-Signed.apk
-C:\Users\dight\Documents\coding\RouteMakerApp\RouteMakerAppLaptop\bin\Release\net9.0-android36.0\publish\_Microsoft.Android.Resource.Designer.dll
