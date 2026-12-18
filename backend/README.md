@@ -2,9 +2,7 @@
 
 ## Overview
 
-RouteLooper Backend powers a mobile application that generates looped routes for running, cycling, or driving.
-
-Given a start location and optional intermediate waypoints, the service generates routes that:
+The front end gives a start location and optional intermediate waypoints to this backend. This service then generates routes based off of that, that:
 
 - Start and end at the same point (looped), or pass through defined waypoints
 - Match a target distance
