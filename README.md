@@ -5,6 +5,8 @@ The app creates circular routes from a single waypoint, following roads and path
 
 Link to Google Play Store: https://play.google.com/store/apps/details?id=com.routelooper.app&pcampaignid=web_share
 
+Note: Due to API keys being redacted this appplication will not run if compiled. 
+
 ## Repository layout
 
 - `frontend/` — .NET MAUI Android app, its domain and application layers, and automated tests.
