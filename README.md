@@ -3,6 +3,8 @@
 RouteLooper is a published route-planning application made up of an Android app, in C#, and a route-generation API, in python. The app lets users choose a starting point, transport mode, and target distance, then displays a generated route and provides route export and navigation links.
 The app creates circular routes from a single waypoint, following roads and paths without repeating sections and matching your selected distance. It’s great for dog walkers, cyclists, and anyone looking for fresh scenery on their routes!
 
+Link to Google Play Store: https://play.google.com/store/apps/details?id=com.routelooper.app&pcampaignid=web_share
+
 ## Repository layout
 
 - `frontend/` — .NET MAUI Android app, its domain and application layers, and automated tests.
