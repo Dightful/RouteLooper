@@ -34,14 +34,10 @@ namespace RouteMakerAppLaptop
         private readonly List<PinInfo> _pins = new();
         private string _transportMode;
         private const string OpenMapsHintShownKey = "open_maps_hint_shown";
-        //private bool _motorway;
-        //private bool _aRoad;
-        //private bool _bRoad;
         private bool _suppressTextChanged;
         private bool _suppressMotorwayChanged;
         private bool _loopRoute = true;
-        //private double? _targetElevationChange;   // always stored internally in meters
-        private double? _targetDistance;          // always stored internally in meters
+        private double? _targetDistance;          
         private Polyline _routeLine;
         JObject data;
         private bool _routeGenerated = false;
