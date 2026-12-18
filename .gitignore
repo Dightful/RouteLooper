@@ -8,3 +8,4 @@
 backend/graphhopperdata/osm/
 backend/graphhopperdata/graph-cache/
 backend/fastapi-app/gpx/
+**/build/
