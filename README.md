@@ -1,5 +1,7 @@
 # RouteLooper
 
+[![RouteLooper CI](https://github.com/Dightful/RouteLooper/actions/workflows/ci.yml/badge.svg)](https://github.com/Dightful/RouteLooper/actions/workflows/ci.yml)
+
 RouteLooper is a published route-planning application made up of an Android app, in C#, and a route-generation API, in python. The app lets users choose a starting point, transport mode, and target distance, then displays a generated route and provides route export and navigation links.
 The app creates circular routes from a single waypoint, following roads and paths without repeating sections and matching your selected distance. It’s great for dog walkers, cyclists, and anyone looking for fresh scenery on their routes!
 
@@ -31,3 +33,9 @@ flowchart LR
     App -->|"POST /generate-route"| API["FastAPI backend"]
     API -->|"routing request"| GH["GraphHopper"]
     API -->|"route, elevation, GPX, Maps link"| App
+
+```
+
+## CI and release candidates
+
+The [CI and release guide](CI-CD.md) explains the GitHub Actions checks and versioned release candidates.
