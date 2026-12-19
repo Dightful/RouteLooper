@@ -3,7 +3,7 @@ using System.Diagnostics;
 using RouteMakerAppLaptop.Application;
 namespace RouteMakerAppLaptop
 {
-    public partial class App : Application
+    public partial class App : Microsoft.Maui.Controls.Application
     {
         public App(RoutePlanningService routePlanningService, IPlaceSearchService placeSearchService)
         {
